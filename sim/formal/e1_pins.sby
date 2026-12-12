@@ -1,0 +1,39 @@
+# The E1 pin stage alone (rtl/red_pitaya_e1_pins.v), every input free on
+# every edge and no assume: REQ-H3/H5/H6 at the gate wires for any behaviour
+# upstream, from the INIT state on. Unbounded (k-induction).
+# Run: sby -f e1_pins.sby            (all tasks)
+#
+# Profiles (wiring under test; the harness judges the pads in these):
+#   bench      pair 0 DIO4_N/DIO5_N, pair 1 DIO7_N/DIO6_N, receivers active high
+#   activelow  same pins, every receiver active low (pins pulled down when
+#              released would turn these ON: the stage must never release them)
+#   mixed      wires on both banks, mixed polarity within each pair
+#   shield     only pair 1 wired (Click Shield); DIO4_N/DIO5_N are ordinary pins
+[tasks]
+bench     prv
+activelow prv
+mixed     prv
+shield    prv
+cover     cov
+
+[options]
+prv: mode prove
+prv: depth 4
+cov: mode cover
+cov: depth 8
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog red_pitaya_e1_pins.v
+bench:     read_verilog -formal e1_pins_fv.sv
+cover:     read_verilog -formal e1_pins_fv.sv
+activelow: read_verilog -formal -DFV_PROFILE_ACTIVELOW e1_pins_fv.sv
+mixed:     read_verilog -formal -DFV_PROFILE_MIXED e1_pins_fv.sv
+shield:    read_verilog -formal -DFV_PROFILE_SHIELD e1_pins_fv.sv
+prep -top e1_pins_top
+
+[files]
+../../rtl/red_pitaya_e1_pins.v
+e1_pins_fv.sv

@@ -1,0 +1,13 @@
+[project]
+name = "rp-pulse-sim"
+version = "0.1.0"
+description = "cocotb simulation testbenches for the RP Pulse timing modules"
+requires-python = ">=3.11"
+dependencies = [
+    "cocotb>=2.0",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+addopts = "-v"
+testpaths = ["."]

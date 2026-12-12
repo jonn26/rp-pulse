@@ -1,0 +1,21 @@
+# The HBG's copy of a PPG channel output register (out_hbg_o) equals the
+# channel output (out_o) on every clock, for every input sequence, from INIT.
+# No assume. Run: sby -f ppg_ch_copy.sby
+[tasks]
+prove
+
+[options]
+prove: mode prove
+prove: depth 4
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog red_pitaya_ppg_ch.v
+read_verilog -formal ppg_ch_copy_fv.sv
+prep -top ppg_ch_copy_fv
+
+[files]
+../../rtl/red_pitaya_ppg_ch.v
+ppg_ch_copy_fv.sv

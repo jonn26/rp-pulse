@@ -1,0 +1,23 @@
+# REQ-H3 non-overlap, kill and disable of red_pitaya_hbg_pair, unbounded
+# (k-induction). Run: sby -f hbg_pair.sby   (OSS CAD Suite / SymbiYosys)
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 10
+cover: mode cover
+cover: depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog red_pitaya_hbg_pair.v
+read_verilog -formal hbg_pair_fv.sv
+prep -top hbg_pair_fv
+
+[files]
+../../rtl/red_pitaya_hbg_pair.v
+hbg_pair_fv.sv
